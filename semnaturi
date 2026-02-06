@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+
+    <title>OSFIIR Signature Generator</title>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Generator de semnături pentru FIIRBots" />
+    <meta name="author" content="FIIRBots" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet" />
+
+    <link href="style.css" rel="stylesheet" />
+
+    <script type="text/javascript" src="generator.js"></script>
+</head>
+
+<body>
+    <div id="maincontainer">
+        <div class="header">
+            <h2>OSFIIR Email Signature Generator</h2>
+            <p>
+                Aici puteți crea și personaliza semnătura standard de e-mail OSFIIR.
+            </p>
+            <p>
+                Niciuna dintre informațiile dvs. personale nu este transmisă nicăieri.
+            </p>
+        </div>
+
+        <div class="container">
+            <div class="left">
+                <h3>Enter your data</h3>
+                <form id="form">
+                    <div class="row">
+                        <div class="col col-heading">Informatii</div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-label">Nume:</div>
+                        <div class="col col-input">
+                            <input type="text" name="fullname" value="John Doe" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-label">Functie:</div>
+                        <div class="col col-input">
+                            <input type="text" name="position" value="Membru" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-label">Tip Semnătura:</div>
+                        <div class="col col-input">
+                            <select name="entityname">
+                                <option
+                                    value="Organizația Studenților din Facultatea de Inginerie Industrială și Robotică"
+                                    selected>
+                                    OSFIIR (in curand vor aparea variante)
+                                </option>
+
+                                <!-- How to add a new variants: add new entry here and upload the logo acording to the naming pattern. State of AC2020.-->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-heading"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-heading">Contact info</div>
+                    </div>
+                    <div id="contact-row-container">
+                        <!-- select and input fieds of the contact info rows are identified by their relative position in this div -->
+                        <div class="row">
+                            <div class="col col-label">
+                                <select style="width: 100%">
+                                    <option value="email" selected>Email</option>
+                                    <option value="phone">Telefon</option>
+                                    <option value="address">Addresa</option>
+
+                                    <option value="empty">(empty)</option>
+                                </select>
+                            </div>
+                            <div class="col col-input-x">
+                                <input type="text" value="jon.doe@osfiir.ro" />
+                            </div>
+                            <div class="col col-x">
+                                <button type="button" class="xbutton" onclick="removeRow(this)">
+                                    X
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col col-label">
+                                <select style="width: 100%">
+                                    <option value="email">Email</option>
+                                    <option value="phone" selected>Phone</option>
+                                    <option value="address">Address</option>
+                                    <option value="empty">(empty)</option>
+                                </select>
+                            </div>
+                            <div class="col col-input-x">
+                                <input type="text" value="+40 722 222 222" />
+                            </div>
+                            <div class="col col-x">
+                                <button type="button" class="xbutton" onclick="removeRow(this)">
+                                    X
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-heading">
+                            <button type="button" id="addbutton">Add line</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-heading"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-heading">Social media & website</div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-label">Web/Logo link:</div>
+                        <div class="col col-input">
+                            <input type="text" name="weblink" value="https://osfiir.ro" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-checkbox">
+                            <input type="checkbox" class="checkbox" name="webtext-checkbox"
+                                onchange="checkboxChanged(this)" checked />
+                        </div>
+                        <div class="col col-label-checkbox">Web text:</div>
+                        <div class="col col-input">
+                            <input type="text" name="webtext" value="osfiir.ro" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-checkbox">
+                            <input type="checkbox" class="checkbox" name="linkedin-checkbox"
+                                onchange="checkboxChanged(this)" checked />
+                        </div>
+                        <div class="col col-label-checkbox">LinkedIn:</div>
+                        <div class="col col-input">
+                            <input type="text" name="linkedin" value="https://www.linkedin.com/company/osfiir/" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-checkbox">
+                            <input type="checkbox" class="checkbox" name="facebook-checkbox"
+                                onchange="checkboxChanged(this)" checked />
+                        </div>
+                        <div class="col col-label-checkbox">Facebook:</div>
+                        <div class="col col-input">
+                            <input type="text" name="facebook" value="https://www.facebook.com/OSFIIR/" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-checkbox">
+                            <input type="checkbox" class="checkbox" name="instagram-checkbox"
+                                onchange="checkboxChanged(this)" checked />
+                        </div>
+                        <div class="col col-label-checkbox">Instagram:</div>
+                        <div class="col col-input">
+                            <input type="text" name="instagram" value="https://www.instagram.com/osfiir/" />
+                        </div>
+                    </div>
+                </form>
+                <div>
+                    <button style="vertical-align: top" id="updatebutton">
+                        Update result
+                    </button>
+                    <button style="vertical-align: top" id="resetbutton">
+                        Reset form
+                    </button>
+                </div>
+            </div>
+
+            <div class="right">
+                <h3>Result</h3>
+                <div class="row">
+                    <div class="col col-heading">Preview</div>
+                </div>
+                <div class="row">
+                    <div class="col col-heading"></div>
+                </div>
+                <div id="iframeresultwrapper">
+                    <iframe id="iframeresult" src="about:blank"></iframe>
+                </div>
+                <div class="row">
+                    <div class="col col-heading"></div>
+                </div>
+                <div class="row">
+                    <div class="col col-heading">HTML Code</div>
+                </div>
+                <div class="row">
+                    <div class="col col-heading"></div>
+                </div>
+                <textarea id="htmlresult" readonly></textarea>
+                <div class="row">
+                    <div class="col col-heading"></div>
+                </div>
+                <div class="row">
+                    <div class="col col-heading">Export to clipboard</div>
+                </div>
+                <div>
+                    <button type="button" style="vertical-align: top" id="htmlbutton">
+                        Copy HTML code
+                    </button>
+                    <button type="button" style="vertical-align: top" id="gmailbutton">
+                        Copy for Gmail
+                    </button>
+                    <button type="button" style="vertical-align: top" id="generatorbutton">
+                        Copy generator link
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>Insert to your email client</h3>
+            <p>
+                How to use your new signature? Follow the following instructions for
+                your email client below.
+            </p>
+
+            <h4>Gmail (in browser)</h4>
+
+            <ol>
+                <li>Faceți clic pe butonul "Copiere pentru Gmail" din secțiunea "Rezultatul".</li>
+                <li>
+                    Deschideți <a href="https://gmail.com">Gmail</a> și conectați-vă cu contul
+                    dorit.
+                </li>
+                <li>
+                    În partea dreaptă sus, faceți clic pe
+                    <img src="https://lh3.googleusercontent.com/iK54sRM8QELKETjD5PyshCuCL_NAhpUYkHhJVIAoY3NAoV3zNncQJvgvylkSZzVsdXJW=w18-h18"
+                        alt="Setări" title="Setări" width="18" height="18" />
+                    &gt; Setări &gt; "Vezi toate setările"
+                </li>
+                <li>
+                    În fila "General", derulați în jos până la secțiunea "Semnătură" și faceți clic pe butonul "Creează
+                    nou". Dați un nume semnăturii.
+                </li>
+                <li>
+                    Faceți clic în caseta de text și apăsați CTRL+V (sau faceți clic dreapta &gt;
+                    "Lipire") pentru a lipi semnătura.
+                </li>
+                <li>
+                    Recomandat: Alegeți semnătura în setările implicite ale semnăturii, astfel încât aceasta să apară
+                    automat în fiecare e-mail nou și răspuns.
+                </li>
+                <li>
+                    Recomandat: Bifați caseta care spune "Introdu această semnătură înainte de..."
+                </li>
+                <li>Derulați mai jos și faceți clic pe butonul "Salvează modificările".</li>
+                <li>Gata!</li>
+            </ol>
+
+        </div>
+
+        <div class="footer">
+            <div class="row">
+                <div class="col col-input" style="margin-top: 0">
+                    <h3>Questions or Problems?</h3>
+                    <p>
+                        Please contact
+                        <a href="mailto:office@osfiir.ro">OSFIIR Support</a>.
+                    </p>
+                </div>
+            </div>
+            <div style="width: 100%; border-top: 2px solid lightgrey"></div>
+            <p style="color: grey; font-size: small">Version 0.1b; October 2024</p>
+        </div>
+    </div>
+
+    <!--
+    This textarea contains the HTML Code of the template signature with placeholders (it's not displayed).
+    -->
+    <textarea id="htmloriginal" style="height: 180px; width: 100%; max-width: 600px; display: none" readonly>
+        <!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+        <html>
+
+        <!--
+        OSFIIR email signature of %%fullname%%
+        Generated: %%timestamp%%
+        Version: 1.1
+
+        HTML optimized for consistent rendering across different email clients.
+        Don't edit manually, use the generator.
+        -->
+
+        <head>
+            <title>Email Signature</title>
+            <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+            <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+            <style type="text/css">
+                /* GENERAL STYLE RESETS */
+                #bodyTable {
+                    margin: 0;
+                    padding: 0;
+                }
+
+                img,
+                a img {
+                    border: 0;
+                    outline: none;
+                    text-decoration: none;
+                }
+
+                .imageFix {
+                    display: block;
+                }
+
+                table,
+                td {
+                    border-collapse: collapse;
+                }
+
+                /* CLIENT-SPECIFIC RESETS */
+                .ReadMsgBody {
+                    width: 100%;
+                }
+
+                .ExternalClass {
+                    width: 100%;
+                }
+
+                .ExternalClass,
+                .ExternalClass p,
+                .ExternalClass span,
+                .ExternalClass font,
+                .ExternalClass td,
+                .ExternalClass div {
+                    line-height: 100%;
+                }
+
+                table,
+                td {
+                    mso-table-lspace: 0pt;
+                    mso-table-rspace: 0pt;
+                }
+
+                img {
+                    -ms-interpolation-mode: bicubic;
+                }
+
+                body,
+                table,
+                td,
+                p,
+                a,
+                li,
+                blockquote {
+                    -ms-text-size-adjust: 100%;
+                    -webkit-text-size-adjust: 100%;
+                }
+            </style>
+            <!--[if (mso)|(mso 16)]>
+            <style type="text/css">
+                a {text-decoration: none;}
+                body, table, td {font-family: Arial, Helvetica, sans-serif !important; font-size: 11pt !important;}
+            </style>
+        <![endif]-->
+        </head>
+
+        <body style="font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: #333333; overflow: hidden;">
+            <!-- main table (wraps everything, 100% width, 1 row, 1 col) -->
+            <table id="bodyTable"
+                style="font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: #333333; width: 100% !important;"
+                valign="top" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                    <td style="padding: 5px;">
+                        <!-- content table (one row, two columns) -->
+                        <table
+                            style="font-family: 'Roboto', Arial, Helvetica, sans-serif; font-size: 11pt; color: #333333; width: 475px; background-color: #3C60B3; margin-bottom: 15px;"
+                            cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <!-- left area (fixed width proportion, minimum height, height as table) -->
+                                <td style="text-align: center; background-color: #3C60B3; color: #ffffff;
+                                width: 38.2%; height: 180px; border: 1px solid #3C60B3;" align="center" color="#ffffff"
+                                    bgcolor="#3C60B3">
+                                    <!-- left area table (three rows, one column) -->
+                                    <table style="height: 100%; vertical-align: top;" valign="top" cellspacing="0"
+                                        cellpadding="0" border="0">
+                                        <tr>
+                                            <td style="font-size: 25pt; vertical-align: bottom; text-align: center; color:#ffffff;"
+                                                valign="top" align="center" color="#ffffff">
+                                                <a href="%%weblink%%" target="_blank" rel="noopener">
+                                                    <img alt="" style="width: 100%; border:0; text-align: center;"
+                                                        src="%%path%%%%logo%%.png" width="180" border="0">
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-size: 10pt; padding-bottom: 10px; vertical-align: bottom; text-align: center; color: #ffffff;"
+                                                valign="bottom" align="center" color="#ffffff">
+                                                <a href="%%weblink%%" target="_blank" rel="noopener"
+                                                    style="color: #ffffff !important; text-decoration: none !important;">
+                                                    <span
+                                                        style="color: #ffffff !important; text-decoration: none !important; font-size: 10pt !important;">
+                                                        <font color="#ffffff">
+                                                            %%webtext%%
+                                                        </font>
+                                                    </span>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="height: 35px; vertical-align: top; text-align: center; color: #ffffff;"
+                                                height="35" valign="top" align="center" color="#ffffff">
+                                                %%socialmedia%%
+                                            </td>
+                                        </tr>
+
+                                    </table>
+                                </td>
+                                <!-- right area (fixed width proportion, height depends on content) -->
+                                <td style="width: 61.8%; vertical-align: top; padding-left: 20px; padding-top: 15px; padding-bottom: 10px; padding-right: 10px;
+                                border-top: 1px solid #b6b6b6; border-bottom: 1px solid #b6b6b6; border-right: 1px solid #b6b6b6; background-color: #ffffff;"
+                                    valign="top">
+                                    <table cellspacing="0" cellpadding="0" border="0">
+                                        <tr>
+                                            <td style="font-size: 13pt; font-weight: bold; color:#333333; vertical-align: top; font-family: 'Roboto', Arial, Helvetica, sans-serif;"
+                                                valign="top">
+                                                <span style="font-size: 13pt !important;">
+                                                    %%fullname%%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="vertical-align: top; padding-bottom: 10px; padding-top: 10px;"
+                                                valign="top">
+                                                <p style="font-weight: bold;">
+                                                    %%position%% 
+                                                </p>
+                                                %%entityname%%
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="vertical-align: top;" valign="top">
+                                                <table cellspacing="0" cellpadding="0">
+                                                    %%contactrows%%
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </body>
+        </html>
+    </textarea>
+</body>
+
+</html>
